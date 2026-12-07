@@ -1,0 +1,6 @@
+Method,PSNR (dB),SSIM,Latency (ms),Parameters
+Unprocessed,7.77,0.1914,0.0,0
+Gamma (γ=0.4),14.53,0.6196,0.3,0
+Histogram Eq.,14.23,0.4247,1.1,0
+CLAHE (clip=2.0),9.13,0.3565,10.5,0
+Lightweight U-Net,18.78,0.7760,637.3,7.77M

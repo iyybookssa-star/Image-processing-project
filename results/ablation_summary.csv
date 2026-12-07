@@ -1,0 +1,17 @@
+enhancer,pre_denoising,psnr,ssim
+Gamma (0.4),None,14.53,0.6196
+Gamma (0.4),Bilateral,14.43,0.6045
+Gamma (0.4),Gaussian,14.54,0.6550
+Gamma (0.4),NLM,14.39,0.6278
+Histogram Eq.,None,14.23,0.4247
+Histogram Eq.,Bilateral,14.20,0.5531
+Histogram Eq.,Gaussian,14.32,0.5647
+Histogram Eq.,NLM,14.05,0.6102
+CLAHE,None,9.13,0.3565
+CLAHE,Bilateral,8.88,0.3049
+CLAHE,Gaussian,8.97,0.3328
+CLAHE,NLM,8.84,0.3110
+UNET,None,18.78,0.7760
+UNET,Bilateral,17.83,0.6702
+UNET,Gaussian,18.25,0.7296
+UNET,NLM,18.41,0.7042

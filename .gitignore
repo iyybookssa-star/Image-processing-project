@@ -1,0 +1,43 @@
+# Low-Light Image Enhancement – .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files (too large for Git)
+archive/
+data/raw/
+data/processed/
+
+# Model checkpoints (large binary files)
+results/checkpoints/*.pt
+results/checkpoints/*.pth
+results/checkpoints/*.h5
+
+# TensorBoard logs
+results/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+

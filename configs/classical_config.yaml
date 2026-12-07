@@ -1,0 +1,30 @@
+# Classical baseline configuration
+gamma_correction:
+  gamma: 0.4            # Values < 1 brighten the image
+  gamma_values_sweep: [0.2, 0.3, 0.4, 0.5, 0.6]  # For hyperparameter search
+
+histogram_equalization:
+  color_space: "yuv"     # Convert to YUV and equalize Y channel only
+  # Alternative: "hsv" – equalize V channel
+
+clahe:
+  clip_limit: 2.0        # Contrast limit for CLAHE
+  tile_grid_size: [8, 8] # Size of grid for histogram equalization
+  clip_limit_sweep: [1.0, 2.0, 3.0, 4.0, 5.0]  # For hyperparameter search
+
+# Ablation: denoising before enhancement
+denoising:
+  enabled: false
+  method: "bilateral"    # Options: "bilateral", "gaussian", "nlm" (non-local means)
+  bilateral:
+    d: 9
+    sigma_color: 75
+    sigma_space: 75
+  gaussian:
+    kernel_size: 5
+    sigma: 1.0
+  nlm:
+    h: 10
+    template_window: 7
+    search_window: 21
+

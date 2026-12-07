@@ -1,0 +1,58 @@
+# Deep learning training configuration
+data:
+  train_dir: "archive/lol_dataset/our485"
+  test_dir: "archive/lol_dataset/eval15"
+  generalization_dir: "data/raw/loli_street_sample"
+  patch_size: 256        # Random crop size during training
+  batch_size: 4
+  num_workers: 0        # 0 is recommended on Windows to avoid DataLoader multiprocessing errors
+
+model:
+  name: "unet"           # Options: "unet", "retinexnet"
+  # U-Net specific
+  unet:
+    in_channels: 3
+    out_channels: 3
+    base_filters: 32     # Lightweight: 32; Standard: 64
+    depth: 4
+    use_attention: true
+  # RetinexNet specific
+  retinexnet:
+    decom_channels: 64
+    relight_channels: 64
+
+training:
+  epochs: 200
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: "adam"       # Options: "adam", "adamw"
+  scheduler: "cosine"    # Options: "cosine", "step", "plateau"
+  step_size: 50          # For StepLR
+  gamma: 0.5             # LR decay factor
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 0.001
+
+loss:
+  reconstruction: "l1"   # Options: "l1", "mse"
+  reconstruction_weight: 1.0
+  ssim_weight: 0.5
+  perceptual_weight: 0.0 # Set > 0 (e.g. 0.1) if you want VGG perceptual loss (downloads 500MB VGG weights)
+  smoothness_weight: 0.0
+
+checkpoint:
+  save_dir: "results/checkpoints"
+  save_best: true
+  save_every: 10         # Save checkpoint every N epochs
+
+logging:
+  tensorboard: true
+  log_dir: "results/logs"
+  log_every: 10          # Log metrics every N steps
+  sample_every: 5        # Save sample images every N epochs
+
+# Ablation study settings
+ablation:
+  denoise_before_enhance: false
+  denoise_method: "bilateral"
